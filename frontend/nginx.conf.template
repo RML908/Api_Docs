@@ -1,4 +1,4 @@
-limit_req_zone $binary_remote_addr zone=legacy_api:10m rate=10r/m;
+limit_req_zone $binary_remote_addr zone=legacy_api:10m rate=120r/m;
 limit_req_zone $binary_remote_addr zone=api:10m rate=60r/m;
 limit_req_status 429;
 
@@ -50,7 +50,7 @@ server {
     }
 
     location /legacy-api/ {
-        limit_req zone=legacy_api burst=5 nodelay;
+        limit_req zone=legacy_api burst=30 nodelay;
         rewrite ^/legacy-api/(.*)$ /$1 break;
         proxy_pass $legacy_origin;
         proxy_set_header Host $host;
