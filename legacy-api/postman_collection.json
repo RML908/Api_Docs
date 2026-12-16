@@ -318,6 +318,74 @@
         }
       },
       "response": []
+    },
+    {
+      "name": "Get Patient Schedule",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/get_patient_schedule",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "patient_ssn",
+              "value": "1000000002"
+            },
+            {
+              "key": "patient_name",
+              "value": "",
+              "disabled": true
+            },
+            {
+              "key": "patient_surname",
+              "value": "",
+              "disabled": true
+            },
+            {
+              "key": "patient_middlename",
+              "value": "",
+              "disabled": true
+            },
+            {
+              "key": "patient_birthday",
+              "value": "",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Doctor Free Time",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/get_doctor_free_time?doctor_ssn=0001&date_from=2030-01-14&date_to=2030-01-18",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "get_doctor_free_time"
+          ],
+          "query": [
+            {
+              "key": "doctor_ssn",
+              "value": "0001"
+            },
+            {
+              "key": "date_from",
+              "value": "2030-01-14"
+            },
+            {
+              "key": "date_to",
+              "value": "2030-01-18",
+              "description": "Optional - omit date_from/date_to for today + 13 days"
+            }
+          ]
+        }
+      },
+      "response": []
     }
   ]
 }
