@@ -148,7 +148,9 @@ if ($_SERVER["REQUEST_METHOD"] == "GET") {
   while ($stmt->fetch()) { $busy[] = array(strtotime($b_start), strtotime($b_end)); }
   $stmt->close();
 
-  $stmt = $conn->prepare("SELECT visit_date, visit_date_end FROM dst_patient_schedule WHERE doctor_ssn = ? AND visible = 1 AND completed_by = 0 AND cancelled_by = 0 AND (status IS NULL OR status <> 'Canceled') AND visit_date_end > ? AND visit_date < ?");
+  // A visit lasts from visit_date for `duration` minutes (30 if empty). visit_date_end is not used because
+  // set_patient_schedule_update changes visit_date only and leaves visit_date_end at the old value.
+  $stmt = $conn->prepare("SELECT visit_date, DATE_ADD(visit_date, INTERVAL IF(duration > 0, duration, 30) MINUTE) AS visit_end FROM dst_patient_schedule WHERE doctor_ssn = ? AND visible = 1 AND completed_by = 0 AND cancelled_by = 0 AND (status IS NULL OR status <> 'Canceled') AND DATE_ADD(visit_date, INTERVAL IF(duration > 0, duration, 30) MINUTE) > ? AND visit_date < ?");
   $stmt->bind_param("sss", $doctor_ssn, $range_start, $range_end);
   $stmt->execute();
   $stmt->bind_result($v_start, $v_end);
